@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صفحة روابطي</title>
+<meta name="claude:search" content="صفحة روابط شخصية (link in bio) تجمع حسابات التواصل الاجتماعي وأرقام الهاتف في مكان واحد، بتصميم أسود وذهبي. القيم الحالية أمثلة للتعويض.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--card:#ffffff0a;--line:#ffffff17;--txt:#f5f2ea;--mut:#a7a29a;--gold:#d9b56d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,system-ui,sans-serif;color:var(--txt);min-height:100vh;background:radial-gradient(90% 55% at 50% 0,#2a2114 0,var(--bg) 70%) fixed var(--bg);padding:40px 18px}
+main{max-width:440px;margin:auto}
+header{text-align:center;margin-bottom:26px}
+.av{width:108px;height:108px;margin:0 auto 14px;border-radius:50%;padding:3px;background:conic-gradient(var(--gold),#6b5326,#f3dca6,var(--gold))}
+.av div{height:100%;border-radius:50%;background:#131115 center/cover;display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--gold)}
+h1{font-size:28px;font-weight:800}
+header p{color:var(--mut);margin-top:4px}
+.demo{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold);border:1px dashed #d9b56d66;border-radius:20px;padding:2px 10px}
+h2{font-size:13px;color:var(--mut);font-weight:500;margin:22px 4px 8px}
+.row{display:flex;align-items:center;gap:13px;width:100%;padding:13px;margin-bottom:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:inherit;font:inherit;text-align:start;text-decoration:none;cursor:pointer;transition:.25s;animation:up .5s both}
+.row:hover,.row:focus-visible{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 30px #d9b56d1f;outline:none}
+.ic{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:16px;background:linear-gradient(145deg,#f0d79c,#b48d45);color:#17120a}
+.tx{flex:1;min-width:0}.tx b{display:block;font-size:16px}.tx span{display:block;font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.go{color:var(--gold)}
+footer{text-align:center;margin-top:26px}
+.share{background:none;border:1px solid var(--gold);color:var(--gold);font:700 15px Tajawal,sans-serif;border-radius:30px;padding:10px 26px;cursor:pointer}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="av"><div id="av"></div></div><h1 id="name"></h1><p id="bio"></p><span class="demo" id="demo">معلومات تجريبية</span></header>
+<h2>حساباتي</h2><section id="social"></section>
+<h2>تواصل معايا</h2><section id="phones"></section>
+<footer><button class="share" id="share">انسخ رابط الصفحة</button></footer>
+</main>
+<script>
+/* ====== بدّل غير هنا ====== */
+const ME={
+ demo:true,            // ردها false كي تحط معلوماتك
+ name:"اسمك هنا",
+ bio:"نبذة قصيرة: واش تخدم ووين",
+ photo:"",             // رابط صورتك ولا data:...  (خليه فارغ يبان أول حرف)
+ social:[ // [الاسم, الرمز, اسم المستخدم, الرابط]  الرابط الفارغ ما يتفتحش
+  ["Facebook","Fb","اسم حسابك",""],
+  ["Instagram","Ig","@username",""],
+  ["TikTok","Tk","@username",""],
+  ["YouTube","Yt","اسم القناة",""],
+  ["Telegram","Tg","@username",""]
+ ],
+ phones:[ // [العنوان, الرمز, الرقم, النوع: "tel" ولا "wa"]
+  ["اتصل بيا","☎","0X XX XX XX XX","tel"],
+  ["WhatsApp","Wa","0X XX XX XX XX","wa"]
+ ]
+};
+/* ========================== */
+const $=i=>document.getElementById(i);
+$("name").textContent=document.title=ME.name;$("bio").textContent=ME.bio;$("demo").hidden=!ME.demo;
+ME.photo?$("av").style.backgroundImage=`url("${ME.photo}")`:$("av").textContent=ME.name[0];
+function row(box,title,icon,sub,href){
+ const a=document.createElement(href?"a":"button");a.className="row";
+ if(href){a.href=href;a.target="_blank";a.rel="noopener noreferrer"}
+ a.innerHTML='<i class="ic" style="font-style:normal" dir="ltr"></i><span class="tx"><b></b><span></span></span><span class="go">←</span>';
+ a.querySelector(".ic").textContent=icon;a.querySelector("b").textContent=title;
+ a.querySelector(".tx span").textContent=sub;box.append(a);return a;
+}
+ME.social.forEach(s=>row($("social"),s[0],s[1],s[2],s[3].startsWith("https://")?s[3]:""));
+// الأرقام مخبية حتى يضغط الزائر (تقلل من روبوتات جمع الأرقام)
+ME.phones.forEach(([t,i,num,type])=>{
+ const b=row($("phones"),t,i,"اضغط باش يبان الرقم","");
+ b.onclick=()=>{
+  let d=num.replace(/[^\dX]/g,"");const intl=d.replace(/^0/,"213");
+  const a=row($("phones"),t,i,num,type==="wa"?"https://wa.me/"+intl:"tel:+"+intl);
+  a.querySelector(".tx span").dir="ltr";a.style.animation="none";b.replaceWith(a);
+ };
+});
+$("share").onclick=e=>navigator.clipboard.writeText(location.href).then(()=>e.target.textContent="تنسخ ✓").catch(()=>e.target.textContent="انسخه من شريط العنوان");
+</script>
+</body>
+</html>
